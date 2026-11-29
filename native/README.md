@@ -33,7 +33,7 @@ line). Background checking and silent installs are v1.1.
 
 Signed release: `.github/workflows/native-release.yml` (manual) signs with the
 unggun key from repo secrets, verifies the certificate, package and version, and
-publishes a pre-release with a sha256 sidecar.
+publishes a pre-release with the signed APK only (GitHub shows its SHA-256).
 
 ## What v1 cannot prove
 
