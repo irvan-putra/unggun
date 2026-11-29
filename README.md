@@ -36,3 +36,7 @@ Icons: `pip install pillow==12.3.0 && python3 tools/badge_icon.py X.Y.Z` writes 
 ## License
 
 GPL-3.0, see `LICENSE.txt`. Original work copyright Imran Remtulla and Obtainium contributors.
+
+---
+
+Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
