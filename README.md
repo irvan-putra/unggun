@@ -6,7 +6,7 @@ Unggun is a native Android app (Kotlin) that reimplements the GitHub-source sema
 
 - Package: `com.vanipy.unggun`, launcher name `unggun`
 - Current app: the native recode under `native/`, released as 1.0.x pre-releases
-- The original Flutter fork is still in the tree (`lib/`, `android/`) but is superseded by the native app
+- The original Flutter fork (`lib/`, `android/`, tests, assets, pubspec) and its workflows were removed on 2026-11-29; they are recoverable from git history before that date. Only `tools/` stays because the native icon generator reuses its art
 - Experimental. Installed outside Play, not affiliated with upstream; please do not file Unggun bugs in upstream's tracker
 
 ## What it does
