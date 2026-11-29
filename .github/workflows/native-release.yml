@@ -70,7 +70,7 @@ jobs:
         run: |
           VER="${{ steps.v.outputs.version }}"
           cat > notes.md <<NOTES
-          unggun ${VER}: rebuild of the previous release with a new version number so the upgrade-survival check has a second signed APK. No app change. The previous release stays published until the check passes. Emulator check only, not a real-phone result.
+          unggun ${VER}: rebuild of 1.0.3 with a new version number (1.0.4 had a stale launcher badge and is superseded) so the upgrade-survival check has a second signed APK. No app change. The previous release stays published until the check passes. Emulator check only, not a real-phone result.
           NOTES
           gh release create "v${VER}" "unggun-v${VER}.apk" \
             --title "unggun ${VER} (native)" --notes-file notes.md --prerelease --target "${GITHUB_SHA}"
