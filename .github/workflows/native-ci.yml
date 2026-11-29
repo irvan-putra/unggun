@@ -24,7 +24,7 @@ jobs:
       - name: Verify deterministic launcher resources
         run: |
           pip install Pillow==12.3.0 CairoSVG==2.8.2
-          python native/tools/make_icons.py "$(sed -n 's/.*versionName = "\([0-9.]*\)".*/\1/p' native/app/build.gradle.kts | head -1)"
+          python tools/badge_icon.py "$(sed -n 's/.*versionName = "\([0-9.]*\)".*/\1/p' native/app/build.gradle.kts | head -1)"
           git diff --exit-code -- native/app/src/main/res
       - uses: actions/setup-java@v4
         with:

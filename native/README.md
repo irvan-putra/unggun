@@ -23,8 +23,8 @@ line). Background checking and silent installs are v1.1.
   the stock confirm UI shows.
 - `data/` JSON-file app store, ring-buffer log store, Keystore-encrypted GitHub
   token.
-- `tools/make_icons.py` regenerates launcher/notification icons with the same
-  art as the Flutter app (`tools/badge_icon.py`), version strip included.
+- `../tools/badge_icon.py` (repo root, same layout as the other apps) regenerates
+  the launcher and notification icons, version strip included.
 
 ## Build
 

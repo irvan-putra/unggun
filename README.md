@@ -32,7 +32,7 @@ Download `unggun-vX.Y.Z.apk` from the [latest release](https://github.com/irvan-
 
 CI (`native-ci.yml`) compiles, runs unit tests and an emulator smoke test. The manual `native-release.yml` workflow builds the release APK, signs it with the repository's signing secrets, verifies package, version and certificate, and publishes a GitHub pre-release (checksum: GitHub's asset digest).
 
-Launcher icon: `pip install pillow==12.3.0 && python3 native/tools/make_icons.py X.Y.Z` (single 192px full-color PNG with the version strip; no adaptive or monochrome layers).
+Launcher icon: `pip install pillow==12.3.0 && python3 tools/badge_icon.py X.Y.Z` (single 192px full-color PNG with the version strip; no adaptive or monochrome layers).
 
 ## License
 
