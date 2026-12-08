@@ -33,6 +33,10 @@ CI (`native-ci.yml`) builds, runs unit tests and an emulator smoke test. The man
 
 Icons: `pip install pillow==12.3.0 && python3 tools/badge_icon.py X.Y.Z` writes the launcher and notification icons with the version strip.
 
+## Roadmap ideas
+
+- **Update-run pill (idea).** While an update check or install run is active, show an Android 16 Live Update (promoted ongoing notification): how many repos have been checked, or the app being installed, as the status-bar chip, with one action that returns to the run. It shows only while a run is actually in progress and clears when it finishes; a finished run never leaves an "updates are waiting" nag behind. Below Android 16 it degrades to the normal ongoing notification. Background: [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/). Nothing built.
+
 ## License
 
 GPL-3.0, see `LICENSE.txt`. Original work copyright Imran Remtulla and Obtainium contributors.
