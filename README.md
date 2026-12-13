@@ -2,6 +2,8 @@
 
 Unggun (Indonesian for bonfire) tracks the GitHub projects you have installed on your Android phone, tells you when a new release is out, and installs it through the stock Android installer with as little tapping as Android allows.
 
+The roadmap is the [Roadmap ideas](#roadmap-ideas): one line per item, each pointing at its issue.
+
 Unggun is a native Android app (Kotlin) that reimplements the GitHub-source semantics of [Obtainium](https://github.com/ImranR98/Obtainium) 1.7.4. This repository is forked from upstream; the original work is by Imran Remtulla and the Obtainium contributors, and the code remains GPL-3.0. See `NOTICE.md` for what changed and `docs/NATIVE-RECODE-SPEC.md` for the specification.
 
 - Package: `com.vanipy.unggun`, launcher name `unggun`
