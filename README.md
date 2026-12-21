@@ -21,6 +21,10 @@ The roadmap is the [Roadmap ideas](#roadmap-ideas): one line per item, each poin
 
 Not yet: background update checks. Checks run when you tap. Silent updates depend on the Android build and were tested only on a Samsung A24.
 
+## Background
+
+Android decides how many taps an update costs and whether the signing key survives it. The five routes compared - an updater inside each app, a hub app like this one, an own F-Droid repo, Google Play tracks, and manual APKs - are in [Android app updates without the APK hunt](https://vanipy.com/kaji/android-app-updates/).
+
 ## Install
 
 Download `unggun-vX.Y.Z.apk` from the [latest release](https://github.com/irvan-putra/unggun/releases) then open it. You can check it against the SHA-256 digest GitHub shows for the file. The release notes list the signing certificate to check. New versions install over old ones.
