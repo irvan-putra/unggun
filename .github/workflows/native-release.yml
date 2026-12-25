@@ -12,7 +12,13 @@ permissions:
   contents: write
 
 jobs:
+  identity:
+    uses: irvan-putra/cetakan/.github/workflows/identity-guard.yml@1d87a8ae53b497a413932fe04d0e0a26a7505ef8
+    with:
+      before: ${{ github.event.before }}
+
   release:
+    needs: identity
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
