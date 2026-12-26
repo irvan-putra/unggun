@@ -31,8 +31,37 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
+      # The gate decides whether every other check is enough, so its own tests
+      # run before the build: a broken gate that silently passes is worse than
+      # no gate.
+      - name: Test the coverage gate
+        run: python3 ci/test_check_coverage.py
+
       - name: Unit tests
         run: ./native/gradlew -p native :app:testDebugUnitTest
+
+      - name: Coverage report
+        run: ./native/gradlew -p native :app:coverageReport
+
+      # Runs even when the tests failed: a missing or partial report is itself a
+      # failed gate, and the message says which class and which counter is short.
+      - name: Gate coverage at 100
+        if: always()
+        run: |
+          set -o pipefail
+          python3 ci/check-coverage.py 2>&1 | tee coverage-gate.txt
+
+      - name: Coverage summary
+        if: always()
+        run: |
+          {
+            echo '### Coverage'
+            echo
+            echo '```'
+            cat coverage-gate.txt 2>/dev/null || echo 'the gate did not run'
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Debug APK
         run: ./native/gradlew -p native :app:assembleDebug
       - uses: actions/upload-artifact@v4
