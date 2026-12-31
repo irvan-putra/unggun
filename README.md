@@ -46,6 +46,16 @@ Icons: `pip install pillow==12.3.0 && python3 tools/badge_icon.py X.Y.Z` writes 
 - **The page's own script is measured in a browser (started).** `tools/coverage.mjs` loads `site/` in headless Chrome and drives the checker end to end with GitHub's API stubbed, so the page's script is measured by what it actually runs rather than by a unit test. 56 of 66 ranges today; the gap is the obtainium JSON failure path and the branches behind a release list with nothing in it. Tracked as issue #4.
 - [Mutation testing: PIT on the JVM unit tests, the gate and the first measurement](https://github.com/irvan-putra/unggun/issues/5)
 
+**The app**
+
+- [Update-run pill](https://github.com/irvan-putra/unggun/issues/1)
+
+**Coverage and checks**
+
+- [Bring the native app to 100 on every counter](https://github.com/irvan-putra/unggun/issues/2)
+- [Coverage: measure the page's script in a real browser, and close the gap](https://github.com/irvan-putra/unggun/issues/4)
+- [Mutation testing: PIT on the JVM unit tests, the gate and the first measurement](https://github.com/irvan-putra/unggun/issues/5)
+
 ## License
 
 GPL-3.0, see `LICENSE.txt`. Original work copyright Imran Remtulla and Obtainium contributors.
