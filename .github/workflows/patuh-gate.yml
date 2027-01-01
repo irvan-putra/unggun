@@ -25,7 +25,7 @@ jobs:
     # repository records, and the guard copies it carries are the ones its own
     # ci/guards.pin records. Added 2026-12-26: this repository ran the source gate
     # and nothing else, so its pushes were never checked for a recorded identity.
-    uses: irvan-putra/cetakan/.github/workflows/identity-guard.yml@0e3a3ed3e960cd3cdcef6fb26147d75d850848fb
+    uses: irvan-putra/cetakan/.github/workflows/identity-guard.yml@8b37781160d04dc8810e10c70e36f3b75b17bb81
     with:
       before: ${{ github.event.before }}
 
