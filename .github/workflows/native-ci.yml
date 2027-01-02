@@ -104,7 +104,7 @@ jobs:
         if: always() && github.event_name != 'pull_request'
         run: |
           test -f native/app/build/reports/jacoco/coverageReport/coverageReport.xml || { echo "no jacoco report found, so nothing was recorded"; exit 1; }
-          COVERAGE_ROOT="$PWD" python3 "$RUNNER_TEMP/coverage_point.py" --jacoco native/app/build/reports/jacoco/coverageReport/coverageReport.xml
+          COVERAGE_ROOT="$PWD" python3 "$RUNNER_TEMP/coverage_point.py" --jacoco native/app/build/reports/jacoco/coverageReport/coverageReport.xml --source-path native/app/src/main/java
           git config user.name irvan-putra
           git config user.email irvan.putra@gmail.com
           git add coverage-history.json
@@ -115,7 +115,7 @@ jobs:
           # re-apply this run's point (the appender is idempotent on the run id), push again.
           git fetch -q origin main
           git checkout -q origin/main -- coverage-history.json
-          COVERAGE_ROOT="$PWD" python3 "$RUNNER_TEMP/coverage_point.py" --jacoco native/app/build/reports/jacoco/coverageReport/coverageReport.xml
+          COVERAGE_ROOT="$PWD" python3 "$RUNNER_TEMP/coverage_point.py" --jacoco native/app/build/reports/jacoco/coverageReport/coverageReport.xml --source-path native/app/src/main/java
           git add coverage-history.json
           git commit -q -m "chore: record this run's coverage" || true
           git push
