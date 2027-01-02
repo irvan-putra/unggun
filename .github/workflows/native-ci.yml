@@ -9,6 +9,9 @@ on:
     paths: [native/**, .github/workflows/native-ci.yml]
   workflow_dispatch:
 
+env:
+  # The patuh commit this repository records from. Moved by patuh's tools/bump_pins.py.
+  RATCHET_REF: 1ccca92805d896fe2341af0a2696f64cdcfb0d44
 permissions:
   contents: write
 
@@ -86,6 +89,12 @@ jobs:
         with:
           name: unggun-native-debug
           path: native/app/build/outputs/apk/debug/*.apk
+      - name: Fetch the recorder
+        # The recorder is patuh's, fetched at RATCHET_REF and never carried in this repository, so
+        # every repository writes the same point: a scope, a source hash, the figures and the counts
+        # the page reads. A fetch that fails fails this step rather than skipping the record.
+        if: always()
+        run: sh ci/fetch-recorder.sh
       - name: Record this run's coverage in the repository
         # The history lives where the work does: each repository with a gate writes its own
         # point in its own run, and patuh reads those public files. One point per run, keyed on
@@ -95,7 +104,7 @@ jobs:
         if: always() && github.event_name != 'pull_request'
         run: |
           test -f native/app/build/reports/jacoco/coverageReport/coverageReport.xml || { echo "no jacoco report found, so nothing was recorded"; exit 1; }
-          python3 tools/coverage_point.py --jacoco native/app/build/reports/jacoco/coverageReport/coverageReport.xml
+          COVERAGE_ROOT="$PWD" python3 "$RUNNER_TEMP/coverage_point.py" --jacoco native/app/build/reports/jacoco/coverageReport/coverageReport.xml
           git config user.name irvan-putra
           git config user.email irvan.putra@gmail.com
           git add coverage-history.json
@@ -106,7 +115,7 @@ jobs:
           # re-apply this run's point (the appender is idempotent on the run id), push again.
           git fetch -q origin main
           git checkout -q origin/main -- coverage-history.json
-          python3 tools/coverage_point.py --jacoco native/app/build/reports/jacoco/coverageReport/coverageReport.xml
+          COVERAGE_ROOT="$PWD" python3 "$RUNNER_TEMP/coverage_point.py" --jacoco native/app/build/reports/jacoco/coverageReport/coverageReport.xml
           git add coverage-history.json
           git commit -q -m "chore: record this run's coverage" || true
           git push
