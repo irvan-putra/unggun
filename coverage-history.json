@@ -32,6 +32,25 @@
    "lines": 12.09,
    "lines_covered": 100,
    "lines_total": 827
+  },
+  {
+   "run_id": "53279868356",
+   "run_at": "2027-01-02T09:50:50Z",
+   "statements": 16.34,
+   "statements_covered": 967,
+   "statements_total": 5915,
+   "branches": 21.1,
+   "branches_covered": 88,
+   "branches_total": 417,
+   "functions": 12.29,
+   "functions_covered": 23,
+   "functions_total": 187,
+   "lines": 12.09,
+   "lines_covered": 100,
+   "lines_total": 827,
+   "commit": "4ebbf002c0afc83d08c90b628f7440d6e0115cd1",
+   "tree": "365ee674c9c08b51ab413f51eb1f9abcf4b66d7f",
+   "scope": "coverage-gate"
   }
  ]
 }
